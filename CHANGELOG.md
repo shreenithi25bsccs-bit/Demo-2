@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [16177f3] - 2026-12-22 19:38:29 IST
+
+- **Progression**: `56b3fc6` --> `823a4bf` --> `16177f3`
+- **Old Commit Hash**: `56b3fc6`
+- **New Commit Hash**: `16177f3`
+- **Timestamp (IST)**: `2026-12-22 19:38:29 IST`
+- **Commit Message**: `feat(m3): add hobby detail, cheap starter lists and 7-day challenge tracking`
+
+### Progression Summary
+Built the hobby detail screen with a marigold hero, meta stamps, cheap starter list and estimated starter cost.
+Added a 7-day beginner challenge view with next-day highlighting, check-off toggles and live percentage progress.
+Implemented the Challenges tab with active challenge cards, suggested starting points, and persistent challenge state via LocalStorage.
+Verified with 0 analyze issues, 12 passing tests, and a real Chrome screenshot at assets/screenshots/03-challenge.png.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-22__19-05-25.log still ends with the 19:23 IST "Design vera design panu" request followed by backspacing.
+No new keystroke text corresponds to the M3 implementation or this commit, since the start confirmation and commit message were chosen via chat options.
+check.ps1 previously reported BUILT no and RUNNING no (klog.exe missing) while klog_main.exe remains active; no keylog text is fabricated.
+
+---
+
 ## [56b3fc6] - 2026-12-22 19:29:52 IST
 
 - **Progression**: `25655a0` --> `a987e7f` --> `56b3fc6`

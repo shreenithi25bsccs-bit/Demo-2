@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7a8d4df] - 2026-12-22 21:18:46 IST
+
+- **Progression**: `dba152e` --> `7d215f4` --> `7a8d4df`
+- **Old Commit Hash**: `dba152e`
+- **New Commit Hash**: `7a8d4df`
+- **Timestamp (IST)**: `2026-12-22 21:18:46 IST`
+- **Commit Message**: `feat(m6): add final insights and polish screenshots`
+
+### Progression Summary
+Captured real 1280x720 release-web screenshots for the Insights screen and polished Discover dashboard.
+Saved the screenshots as assets/screenshots/05-insights.png and assets/screenshots/06-polish.png.
+The release web build completed successfully, while Android APK and AAB builds were blocked by the missing Android SDK.
+No app source or test files changed in this checkpoint.
+
+### Keylogger Report
+The newest log captures a request to capture a perfect APK application and later typing "I will commit that files".
+No full commit-message text appears in the log because the message was supplied through this chat.
+No keystroke text explicitly records the screenshot names or the commit itself.
+The keylogger remains idle from 21:17 onward, so no additional progress should be inferred from it.
+
+---
+
 ## [dba152e] - 2026-12-22 20:48:00 IST
 
 - **Progression**: `43f621c` --> `65dac28` --> `dba152e`

@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [dba152e] - 2026-12-22 20:48:00 IST
+
+- **Progression**: `43f621c` --> `65dac28` --> `dba152e`
+- **Old Commit Hash**: `43f621c`
+- **New Commit Hash**: `dba152e`
+- **Timestamp (IST)**: `2026-12-22 20:48:00 IST`
+- **Commit Message**: `feat(m5): insights, adaptive fit scoring, favorites and dashboard polish`
+
+### Progression Summary
+Added the Insights screen with hobby progress, completed challenges, mood statistics, activity charts, JSON export, and local data clearing.
+Implemented adaptive fit scoring and recommendation re-ranking, plus saved favorites persistence across LocalStorage, HobbyHuntScope, and UI cards.
+Redesigned the dashboard and quiz flow with welcome banner, functional hobby search, and updated screenshots at assets/screenshots/01-home.png and 07-dashboard.png.
+Fixed FitScoreService penalizing challenge-only hobbies without mood logs, replaced skeleton tests with 4 unit tests, and verified 0 analyze issues and 17 passing tests.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-22__20-00-00.log captures the typed requests for the welcome dashboard, interactive quiz, insights progress/charts, search bar, favorites, and responsiveness.
+It also records switching from OpenCode to this chat ("Analyse this project and also open code then do the rest of the things by yourself" and "Can I resume where I stoped in openCode AI with you") followed by two "Yes" confirmations.
+The commit message itself was accepted via "Yes" rather than typed out, so no full commit-message text appears in the log.
+
+---
+
 ## [43f621c] - 2026-12-22 19:56:38 IST
 
 - **Progression**: `16177f3` --> `3a57f1a` --> `43f621c`

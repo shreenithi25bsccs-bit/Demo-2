@@ -20,6 +20,7 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
   late QuizProfile? _profile;
   late List<ChallengeState> _challenges;
   late List<MoodLog> _logs;
+  late List<String> _favorites;
   ThemeMode _themeMode = ThemeMode.system;
 
   @override
@@ -28,11 +29,13 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
     _profile = widget.storage.loadProfile();
     _challenges = widget.storage.loadChallenges();
     _logs = widget.storage.loadLogs();
+    _favorites = widget.storage.loadFavorites();
   }
 
   QuizProfile? get profile => _profile;
   List<ChallengeState> get challenges => _challenges;
   List<MoodLog> get logs => _logs;
+  List<String> get favorites => _favorites;
   ThemeMode get themeMode => _themeMode;
 
   Future<void> completeQuiz(QuizProfile profile) async {
@@ -80,6 +83,15 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
     setState(() => _logs = widget.storage.loadLogs());
   }
 
+  Future<void> toggleFavorite(String hobbyId) async {
+    final updated = _favorites.contains(hobbyId)
+        ? _favorites.where((id) => id != hobbyId).toList()
+        : [..._favorites, hobbyId];
+    await widget.storage.saveFavorites(updated);
+    if (!mounted) return;
+    setState(() => _favorites = updated);
+  }
+
   Future<void> clearAll() async {
     await widget.storage.clearAll();
     if (!mounted) return;
@@ -87,6 +99,7 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
       _profile = null;
       _challenges = const [];
       _logs = const [];
+      _favorites = const [];
     });
   }
 
@@ -108,6 +121,7 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
         profile: _profile,
         challenges: _challenges,
         logs: _logs,
+        favorites: _favorites,
         themeMode: _themeMode,
         onCompleteQuiz: completeQuiz,
         onStartChallenge: startChallenge,
@@ -115,6 +129,8 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
         onAddLog: addLog,
         onRemoveLog: removeLog,
         onClearAll: clearAll,
+        onToggleFavorite: toggleFavorite,
+        onExportJson: widget.storage.exportJson,
         onToggleTheme: toggleTheme,
         child: child!,
       ),

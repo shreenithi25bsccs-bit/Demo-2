@@ -63,6 +63,7 @@ class ResultsScreen extends StatelessWidget {
               index: i + 1,
               matchPercent: matches[i].matchPercent,
               reason: matches[i].reasons.first,
+              reasons: matches[i].reasons,
               onTap: () async {
                 await scope.onStartChallenge(matches[i].hobby.id);
                 if (!context.mounted) return;

@@ -15,6 +15,7 @@ class LocalStorage {
   static const String _profileKey = 'hobbyhunt_profile';
   static const String _challengesKey = 'hobbyhunt_challenges';
   static const String _logsKey = 'hobbyhunt_logs';
+  static const String _favoritesKey = 'hobbyhunt_favorites';
 
   static Future<LocalStorage> create() async =>
       LocalStorage(await SharedPreferences.getInstance());
@@ -79,10 +80,20 @@ class LocalStorage {
   Future<void> removeLog(String id) =>
       saveLogs(loadLogs().where((log) => log.id != id).toList());
 
+  List<String> loadFavorites() {
+    final raw = _prefs.getStringList(_favoritesKey);
+    if (raw == null) return const [];
+    return raw.toSet().toList();
+  }
+
+  Future<void> saveFavorites(List<String> hobbyIds) =>
+      _prefs.setStringList(_favoritesKey, hobbyIds.toSet().toList());
+
   String exportJson() => jsonEncode({
         'profile': loadProfile()?.toJson(),
         'challenges': loadChallenges().map((c) => c.toJson()).toList(),
         'logs': loadLogs().map((l) => l.toJson()).toList(),
+        'favorites': loadFavorites(),
       });
 
   Future<void> clearAll() async {
@@ -90,6 +101,7 @@ class LocalStorage {
       _prefs.remove(_profileKey),
       _prefs.remove(_challengesKey),
       _prefs.remove(_logsKey),
+      _prefs.remove(_favoritesKey),
     ]);
   }
 }

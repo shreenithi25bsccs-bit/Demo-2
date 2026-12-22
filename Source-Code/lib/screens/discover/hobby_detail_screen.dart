@@ -4,6 +4,7 @@ import '../../app/navigation.dart';
 import '../../app/theme.dart';
 import '../../models/hobby.dart';
 import '../../widgets/challenge_plan_view.dart';
+import '../../widgets/favorite_button.dart';
 import '../../widgets/starter_list_view.dart';
 
 class HobbyDetailScreen extends StatefulWidget {
@@ -27,7 +28,10 @@ class _HobbyDetailScreenState extends State<HobbyDetailScreen> {
     final accent = Color(hobby.accentHex);
 
     return Scaffold(
-      appBar: AppBar(title: Text(hobby.name)),
+      appBar: AppBar(
+        title: Text(hobby.name),
+        actions: [FavoriteButton(hobbyId: hobby.id)],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 30),
         children: [

@@ -16,6 +16,7 @@ class HobbyHuntScope extends InheritedWidget {
     required this.profile,
     required this.challenges,
     required this.logs,
+    required this.favorites,
     required this.themeMode,
     required this.onCompleteQuiz,
     required this.onStartChallenge,
@@ -23,12 +24,15 @@ class HobbyHuntScope extends InheritedWidget {
     required this.onAddLog,
     required this.onRemoveLog,
     required this.onClearAll,
+    required this.onToggleFavorite,
+    required this.onExportJson,
     required this.onToggleTheme,
   });
 
   final QuizProfile? profile;
   final List<ChallengeState> challenges;
   final List<MoodLog> logs;
+  final List<String> favorites;
   final ThemeMode themeMode;
   final Future<void> Function(QuizProfile) onCompleteQuiz;
   final Future<void> Function(String hobbyId) onStartChallenge;
@@ -36,6 +40,8 @@ class HobbyHuntScope extends InheritedWidget {
   final Future<void> Function(MoodLog) onAddLog;
   final Future<void> Function(String id) onRemoveLog;
   final Future<void> Function() onClearAll;
+  final Future<void> Function(String hobbyId) onToggleFavorite;
+  final String Function() onExportJson;
   final void Function() onToggleTheme;
 
   static HobbyHuntScope of(BuildContext context) {

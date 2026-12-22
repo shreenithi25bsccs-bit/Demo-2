@@ -3,6 +3,7 @@ import '../models/challenge_state.dart';
 import '../models/hobby.dart';
 import '../models/mood_log.dart';
 import '../models/quiz_profile.dart';
+import 'fit_score_service.dart';
 
 class HobbyMatch {
   const HobbyMatch({
@@ -34,6 +35,28 @@ List<HobbyMatch> recommend(
   List<ChallengeState> challenges = const [],
 }) {
   final matches = catalog.map((hobby) => _scoreHobby(hobby, profile)).toList();
+  if (logs.isNotEmpty) {
+    final fits = const FitScoreService().summarize(
+      logs: logs,
+      challenges: challenges,
+      catalog: catalog,
+    );
+    for (var i = 0; i < matches.length; i++) {
+      final match = matches[i];
+      final adjustment = const FitScoreService().fitAdjustment(match.hobby.id, fits);
+      if (adjustment == 0) continue;
+      final reasons = [...match.reasons];
+      if (adjustment > 0 && reasons.length < 3) {
+        reasons.add('You felt better after trying it');
+      } else if (adjustment > 0) {
+        reasons[reasons.length - 1] = 'You felt better after trying it';
+      }
+      matches[i] = match.copyWith(
+        matchPercent: (match.matchPercent + adjustment).clamp(15, 99),
+        reasons: reasons,
+      );
+    }
+  }
   matches.sort((a, b) => b.matchPercent.compareTo(a.matchPercent));
   return matches;
 }

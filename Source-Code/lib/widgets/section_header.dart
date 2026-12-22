@@ -1,10 +1,37 @@
-// Section heading with optional subtitle/action — implemented in M1.
 import 'package:material_ui/material_ui.dart';
 
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({super.key, required this.title});
+  const SectionHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.action,
+  });
+
   final String title;
+  final String? subtitle;
+  final Widget? action;
 
   @override
-  Widget build(BuildContext context) => Text(title, style: Theme.of(context).textTheme.titleLarge);
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+              if (subtitle != null) ...[
+                const SizedBox(height: 4),
+                Text(subtitle!, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              ],
+            ],
+          ),
+        ),
+        ?action,
+      ],
+    );
+  }
 }

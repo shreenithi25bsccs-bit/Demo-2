@@ -53,32 +53,7 @@ class HobbyHuntScope extends InheritedWidget {
 }
 
 class AppNavigation extends StatefulWidget {
-  const AppNavigation({
-    super.key,
-    required this.profile,
-    required this.challenges,
-    required this.logs,
-    required this.themeMode,
-    required this.onCompleteQuiz,
-    required this.onStartChallenge,
-    required this.onToggleChallengeDay,
-    required this.onAddLog,
-    required this.onRemoveLog,
-    required this.onClearAll,
-    required this.onToggleTheme,
-  });
-
-  final QuizProfile? profile;
-  final List<ChallengeState> challenges;
-  final List<MoodLog> logs;
-  final ThemeMode themeMode;
-  final Future<void> Function(QuizProfile) onCompleteQuiz;
-  final Future<void> Function(String hobbyId) onStartChallenge;
-  final Future<void> Function(String hobbyId, int day) onToggleChallengeDay;
-  final Future<void> Function(MoodLog) onAddLog;
-  final Future<void> Function(String id) onRemoveLog;
-  final Future<void> Function() onClearAll;
-  final void Function() onToggleTheme;
+  const AppNavigation({super.key});
 
   @override
   State<AppNavigation> createState() => _AppNavigationState();
@@ -101,27 +76,14 @@ class _AppNavigationState extends State<AppNavigation> {
 
   @override
   Widget build(BuildContext context) {
-    return HobbyHuntScope(
-      profile: widget.profile,
-      challenges: widget.challenges,
-      logs: widget.logs,
-      themeMode: widget.themeMode,
-      onCompleteQuiz: widget.onCompleteQuiz,
-      onStartChallenge: widget.onStartChallenge,
-      onToggleChallengeDay: widget.onToggleChallengeDay,
-      onAddLog: widget.onAddLog,
-      onRemoveLog: widget.onRemoveLog,
-      onClearAll: widget.onClearAll,
-      onToggleTheme: widget.onToggleTheme,
-      child: Scaffold(
-        body: SafeArea(
-          child: IndexedStack(index: _index, children: _screens),
-        ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (index) => setState(() => _index = index),
-          destinations: _destinations,
-        ),
+    return Scaffold(
+      body: SafeArea(
+        child: IndexedStack(index: _index, children: _screens),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (index) => setState(() => _index = index),
+        destinations: _destinations,
       ),
     );
   }

@@ -24,7 +24,7 @@ class EmptyState extends StatelessWidget {
         children: [
           Text(emoji, style: const TextStyle(fontSize: 40)),
           const SizedBox(height: 12),
-          Text(title, textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+          Text(title, textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
           if (subtitle != null) ...[
             const SizedBox(height: 6),
             Text(subtitle!, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),

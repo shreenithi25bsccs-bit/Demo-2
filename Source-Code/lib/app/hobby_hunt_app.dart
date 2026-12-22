@@ -104,7 +104,7 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: _themeMode,
-      home: AppNavigation(
+      builder: (context, child) => HobbyHuntScope(
         profile: _profile,
         challenges: _challenges,
         logs: _logs,
@@ -116,7 +116,9 @@ class _HobbyHuntAppState extends State<HobbyHuntApp> {
         onRemoveLog: removeLog,
         onClearAll: clearAll,
         onToggleTheme: toggleTheme,
+        child: child!,
       ),
+      home: const AppNavigation(),
     );
   }
 }

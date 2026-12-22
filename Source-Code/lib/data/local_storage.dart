@@ -72,7 +72,7 @@ class LocalStorage {
       );
 
   Future<void> addLog(MoodLog log) async {
-    final logs = loadLogs()..add(log);
+    final logs = [...loadLogs(), log];
     await saveLogs(logs);
   }
 

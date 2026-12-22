@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [25655a0] - 2026-12-22 19:06:15 IST
+
+- **Progression**: `4cb4eed` --> `a2c1f4b` --> `25655a0`
+- **Old Commit Hash**: `4cb4eed`
+- **New Commit Hash**: `25655a0`
+- **Timestamp (IST)**: `2026-12-22 19:06:15 IST`
+- **Commit Message**: `feat(m1): add models, 12-hobby catalog, theme, navigation and discover screen`
+
+### Progression Summary
+Implemented the four data models, JSON local storage, and the 12-hobby catalog with cheap starter lists and 7-day plans.
+Added the calm-and-warm Material 3 light/dark theme, 4-tab bottom navigation, and a state scope for offline app data.
+Built the Discover screen with a quiz invitation, category filters, and browsable hobby cards plus a basic detail route.
+Verified with 0 analyze issues, 5 passing tests, and saved Chrome screenshot assets/screenshots/01-home.png.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-22__19-05-25.log records the typed request "Start the M2" just before this checkpoint.
+The earlier 2026-12-22__18-34-18.log holds the initial brainstorm-to-app request and "Do that" confirmation.
+Commit messages were chosen via chat options, so typed text does not include the full commit message.
+The keylogger process klog_main.exe remains active while check.ps1 still reports klog.exe as not built.
+
+---
+
 ## [4cb4eed] - 2026-12-22 18:59:25 IST
 
 - **Progression**: `c37fb77` --> `ca10a54` --> `4cb4eed`
